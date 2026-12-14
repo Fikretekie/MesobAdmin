@@ -10,6 +10,7 @@ const Products = React.lazy(() => import("components/Products/ProductsPage"));
 const Categories = React.lazy(() => import("views/Categories.js"));
 const Tickets = React.lazy(() => import("views/Tickets.js"));
 const Support = React.lazy(() => import("components/Support/SupportPage"));
+const WhatsApp = React.lazy(() => import("components/Support/WhatsAppPage"));
 const SellerProductManagement = React.lazy(() => import("views/SellerProductManagement.js"));
 const SellerSubcategoryManagement = React.lazy(() => import("views/SellerSubcategoryManagement.js"));
 const SellerOrders = React.lazy(() => import("views/SellerOrders.js"));
@@ -127,6 +128,23 @@ var dashRoutes = [
     name: "Live Chat",
     invisible: true,
     component: <Support />,
+    layout: "/admin",
+    allowedRoles: [0],
+  },
+  // WhatsApp tab (third tab under Tickets). Must stay above "/tickets/:id".
+  {
+    path: "/tickets/whatsapp",
+    name: "WhatsApp",
+    invisible: true,
+    component: <WhatsApp />,
+    layout: "/admin",
+    allowedRoles: [0],
+  },
+  {
+    path: "/tickets/whatsapp/:phone",
+    name: "WhatsApp",
+    invisible: true,
+    component: <WhatsApp />,
     layout: "/admin",
     allowedRoles: [0],
   },
